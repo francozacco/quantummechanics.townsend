@@ -1,0 +1,585 @@
+\documentclass[11pt]{article}
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{amsmath, physics}
+\usepackage{bm}
+\usepackage{adjustbox}
+\usepackage{mathrsfs}
+\usepackage{graphicx}
+\usepackage{siunitx}
+\usepackage[mathscr]{euscript}
+
+\title{\textbf{Solved selected problems of A Modern Approach to Quantum Mechanics - John S. Townsend}}
+\author{Franco Zacco}
+\date{}
+
+\addtolength{\topmargin}{-3cm}
+\addtolength{\textheight}{3cm}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\diam}{\text{diam}}
+\newcommand{\cl}{\text{cl}}
+\newcommand{\bdry}{\text{bdry}}
+\newcommand{\inter}{\text{int}}
+\newcommand{\hatx}{\bm{\hat{x}}}
+\newcommand{\haty}{\bm{\hat{y}}}
+\newcommand{\hatz}{\bm{\hat{z}}}
+\newcommand{\hatrho}{\bm{\hat{\rho}}}
+\newcommand{\hatphi}{\bm{\hat{\phi}}}
+\newcommand{\hatr}{\bm{\hat{r}}}
+\newcommand{\hattheta}{\bm{\hat{\theta}}}
+\newcommand{\sci}[1]{\times 10^{#1}}
+\newcommand{\expect}[1]{\left\langle {#1} \right\rangle}
+\newcommand{\bmket}[2]{\ket{#1\bm{#2}}}
+\newcommand{\bmbra}[2]{\bra{#1\bm{#2}}}
+\newcommand{\bmbraket}[4]{\braket{#1\bm{#2}}{#3\bm{#4}}}
+
+\theoremstyle{definition}
+\newtheorem*{solution*}{Solution}
+\renewcommand*{\proofname}{\bf{Solution}}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\section*{Chapter 1 - Stern-Gerlach Experiments}
+
+\begin{proof}{\textbf{1.1}}
+Let us consider a Stern-Gerlach experiment that produce a $1~mm$ separation
+at the detector between a spin-up and spin-down silver atoms that are emitted 
+from an oven at $T = 1500 K$. We assume that the detector is located $50~cm$
+from the magnet and that the magnet is $50~cm$ long.
+\\
+We know the atoms have an average kinetic energy of $2k_B T$ so the average
+speed of the atoms when they are fired away is
+\begin{align*}
+    \frac{1}{2}m v_x^2 &= 2k_B T\\
+    v_x &= \sqrt{\frac{4k_B T}{m}}
+\end{align*}
+Hence
+\begin{align*}
+    v_x &= \sqrt{\frac{4\cdot 1.380\sci{-23}\cdot 1500}{1.79\sci{-25}}}
+    = 680.1248 ~m/s
+\end{align*}
+So, the time it takes for the atom to pass the magnet is
+\begin{align*}
+    t_{mag} &= \frac{L_{mag}}{v_x} = \frac{0.5}{680.1248} = 0.0007351 ~s
+\end{align*}
+Given that the distance from the magnet to the detector is also
+$L_{det} = 0.5~m$ then $t_{det} = 0.0007351 ~s$.
+\\
+Using kinematics we can get the $z$ displacement due to the magnetic field is
+\begin{align*}
+    z_{mag} = \frac{1}{2}a_zt_{mag}^2
+\end{align*}
+On the other hand, we know the atom will continue travelling past the magnet
+increasing the $z$ displacement by
+\begin{align*}
+    z_{det} = v_{z,f} t_{det} = a_{z}t_{mag}t_{det} = a_{z} t_{mag}^2
+\end{align*}
+Where we used that the acceleration inside the magnet is constant and that the 
+initial velocity in the $z$ direction is 0 hence $a_z = (v_{z,f} - 0)/t_{mag}$.
+\\
+Where $v_{z,f}$ is the final $z$ component of the velocity when the atom has
+left the magnet. Then the total $z$ displacement is 
+\begin{align*}
+    z  = z_{mag} + z_{det}
+    = \frac{1}{2}a_zt_{mag}^2 + v_{z,f} t_{det}
+    = \frac{1}{2}a_zt_{mag}^2 + a_{z} t_{mag}^2
+    = \frac{3}{2}a_zt_{mag}^2
+\end{align*}
+We know that $z = z_{mag} + z_{det} = 0.05~cm$ hence
+\begin{align*}
+    a_z = \frac{2z}{3t_{mag}^2} = \frac{2 \cdot 0.05}{3 \cdot (0.0007351)^2}
+    = 61685.8991~cm/s^2 = 616.8589~m/s^2
+\end{align*}
+Therefore, since $F_z = m a_z = \mu_z \partial B/\partial z$ we get that the 
+magnetic field gradient is
+\begin{align*}
+    \pdv{B}{z}
+    &= \frac{m a_z }{\mu_B}\\
+    &= \frac{1.79\sci{-25} \cdot 616.8589}{5.788\sci{-9} \cdot 1.602\sci{-19}}\\
+    &= 119082.469~G/m\\
+    &= 1190.824~G/cm
+\end{align*}
+\end{proof}
+
+\cleardoublepage
+\begin{proof}{\textbf{1.3}}
+\begin{itemize}
+\item [(a)] Given that we can write 
+\begin{align*}
+    \cos \frac{\theta}{2} = \sqrt{\frac{1 + \cos\theta}{2}}
+    \quad\text{and}\quad
+    \sin \frac{\theta}{2} = \sqrt{\frac{1 - \cos\theta}{2}}
+\end{align*}
+Then setting $\theta = \pi/2$ and $\phi = 0$ we get that
+\begin{align*}
+    \ket{+\bm{n}} &= \sqrt{\frac{1 + 0}{2}}\ket{+\bm{z}} + e^0\sqrt{\frac{1 - 0}{2}}\ket{-\bm{z}}
+\end{align*}
+Hence
+\begin{align*}
+    \ket{+\bm{n}}
+    &= \frac{1}{\sqrt{2}}\ket{+\bm{z}} + \frac{1}{\sqrt{2}}\ket{-\bm{z}}
+    = \ket{+\bm{x}}
+\end{align*}
+On the other hand, setting $\phi = \pi/2$ we see that
+\begin{align*}
+    e^{i\pi/2} = \cos \frac{\pi}{2} + i \sin \frac{\pi}{2} = i
+\end{align*}
+Hence
+\begin{align*}
+    \ket{+\bm{n}}
+    &= \frac{1}{\sqrt{2}}\ket{+\bm{z}} + \frac{i}{\sqrt{2}}\ket{-\bm{z}}
+    = \ket{+\bm{y}}
+\end{align*}
+
+\item [(b)]
+\begin{itemize}
+    \item [(i)] The probability of getting $S_z = \hbar/2$ for a particle in
+    state $\ket{+\bm{n}}$ is given by
+    \begin{align*}
+        |\braket{+\bm{z}}{+\bm{n}}|^2
+        = \braket{+\bm{z}}{+\bm{n}}^*\braket{+\bm{z}}{+\bm{n}}
+        = \cos\frac{\theta}{2}\cos\frac{\theta}{2}
+        = \cos^2\frac{\theta}{2}
+    \end{align*}
+    \item [(ii)] The probability of getting $S_z = -\hbar/2$ for a particle in
+    state $\ket{+\bm{n}}$ is given by
+    \begin{align*}
+        |\braket{-\bm{z}}{+\bm{n}}|^2
+        &= \braket{-\bm{z}}{+\bm{n}}^*\braket{-\bm{z}}{+\bm{n}}\\
+        &= e^{-i\phi}\sin\frac{\theta}{2} e^{i\phi}\sin\frac{\theta}{2}\\
+        &= \sin^2\frac{\theta}{2}
+    \end{align*}
+\end{itemize}
+
+\cleardoublepage
+\item [(c)] To compute the uncertainty $\Delta S_z$ we need to compute first 
+$\langle S_z \rangle$ and $\langle S_z^2 \rangle$ as follows
+\begin{align*}
+    \langle S_z \rangle &= \cos^2\frac{\theta}{2}\bigg(\frac{\hbar}{2}\bigg)
+    + \sin^2\frac{\theta}{2}\bigg(-\frac{\hbar}{2}\bigg)\\
+    &= \frac{\hbar}{2}\bigg(
+    \cos^2\frac{\theta}{2} - \sin^2\frac{\theta}{2}\bigg)\\
+    &= \frac{\hbar}{2}\bigg(
+    \frac{1 + \cos\theta}{2} - \frac{1 - \cos\theta}{2}\bigg)\\
+    &= \frac{\hbar}{2}\cos\theta
+\end{align*}
+\begin{align*}
+    \langle S_z^2 \rangle
+    &= \cos^2\frac{\theta}{2}\bigg(\frac{\hbar}{2}\bigg)^2
+    + \sin^2\frac{\theta}{2}\bigg(-\frac{\hbar}{2}\bigg)^2\\
+    &= \frac{\hbar^2}{4}\bigg(
+    \cos^2\frac{\theta}{2} + \sin^2\frac{\theta}{2}\bigg)\\
+    &= \frac{\hbar^2}{4}
+\end{align*}
+Then the uncertainty is given by
+\begin{align*}
+    \Delta S_z &= \sqrt{\langle S_z^2 \rangle - \langle S_z \rangle^2}\\
+    &=\sqrt{\frac{\hbar^2}{4} - \frac{\hbar^2}{4}\cos^2\theta}\\
+    &=\frac{\hbar}{2}\sqrt{1 - \cos^2\theta}\\
+    &=\frac{\hbar}{2}\sqrt{1 - (1 - \sin^2\theta)}\\
+    &=\frac{\hbar}{2}\sin\theta
+\end{align*}
+\end{itemize}
+\end{proof}
+
+\cleardoublepage
+\begin{proof}{\textbf{1.5}}
+\begin{itemize}
+\item[(a)] The amplitude to find a particle initially in state $\ket{+\bm{n}}$
+with $S_y = \hbar/2$ is given by
+\begin{align*}
+    \braket{+\bm{y}}{+\bm{n}}
+    &= \bigg(\frac{1}{\sqrt{2}}\bra{+\bm{z}} - \frac{i}{\sqrt{2}}\bra{-\bm{z}}
+    \bigg)
+    \bigg(\cos\frac{\theta}{2}\ket{+\bm{z}}
+    + e^{i\phi}\sin\frac{\theta}{2}\ket{-\bm{z}}
+    \bigg)\\
+    &= \bigg(\frac{1}{\sqrt{2}}\bra{+\bm{z}} - \frac{i}{\sqrt{2}}\bra{-\bm{z}}
+    \bigg)
+    \bigg(\cos\frac{\theta}{2}\ket{+\bm{z}}
+    + \cos\phi\sin\frac{\theta}{2}\ket{-\bm{z}} + i\sin\phi\sin\frac{\theta}{2}\ket{-\bm{z}}
+    \bigg)\\
+    &= \frac{1}{\sqrt{2}}\cos\frac{\theta}{2}
+    - \frac{i}{\sqrt{2}}\cos\phi\sin\frac{\theta}{2}
+    - \frac{i^2}{\sqrt{2}}\sin\phi\sin\frac{\theta}{2}\\
+    &= \frac{1}{\sqrt{2}}\bigg(\cos\frac{\theta}{2}
+    + \sin\phi\sin\frac{\theta}{2}\bigg)
+    - \frac{i}{\sqrt{2}}\cos\phi\sin\frac{\theta}{2}
+\end{align*}
+Then the probability is
+\begin{align*}
+    &|\braket{+\bm{y}}{+\bm{n}}|^2 = \\
+    &= \braket{+\bm{y}}{+\bm{n}}^*\braket{+\bm{y}}{+\bm{n}}\\
+    &= \bigg(\frac{1}{\sqrt{2}}\bigg(\cos\frac{\theta}{2}
+    + \sin\phi\sin\frac{\theta}{2}\bigg)
+    + \frac{i}{\sqrt{2}}\cos\phi\sin\frac{\theta}{2}\bigg) \times\\
+    &\quad \times\bigg(\frac{1}{\sqrt{2}}\bigg(\cos\frac{\theta}{2}
+    + \sin\phi\sin\frac{\theta}{2}\bigg)
+    - \frac{i}{\sqrt{2}}\cos\phi\sin\frac{\theta}{2}\bigg)\\
+    &= \frac{1}{2}\bigg(\cos\frac{\theta}{2}
+    + \sin\phi\sin\frac{\theta}{2}\bigg)^2
+    - \frac{i^2}{2}\cos^2\phi\sin^2\frac{\theta}{2}\\
+    &= \frac{1}{2}\bigg(\cos^2\frac{\theta}{2}
+    + 2\sin\phi\cos\frac{\theta}{2}\sin\frac{\theta}{2}
+    + \sin^2\phi\sin^2\frac{\theta}{2}\bigg)
+    + \frac{1}{2}\cos^2\phi\sin^2\frac{\theta}{2}\\
+    &= \frac{1}{2}\bigg(\cos^2\frac{\theta}{2}
+    + 2\sin\phi\cos\frac{\theta}{2}\sin\frac{\theta}{2}
+    + \sin^2\frac{\theta}{2}\bigg)\\
+    &= \frac{1}{2}\bigg(
+    1 + 2\sin\phi\cos\frac{\theta}{2}\sin\frac{\theta}{2}\bigg)\\
+    &= \frac{1}{2}\bigg(
+    1 + \sin\phi\sin\theta\bigg)
+\end{align*}
+We know that setting $\phi = \pi/2$ and $\theta = \pi/2$ we should get
+$\ket{+\bm{n}} = \ket{+\bm{y}}$ and hence the probability must be 1 in that
+case
+\begin{align*}
+    |\braket{+\bm{y}}{+\bm{n}}|^2
+    = \frac{1}{2}\bigg(1 + \sin\frac{\pi}{2}\sin\frac{\pi}{2}\bigg)
+    = \frac{1}{2}(1 + 1)
+    = 1
+\end{align*}
+Therefore the result is correct.
+
+\cleardoublepage
+\item[(b)] The amplitude to find a particle initially in state $\ket{+\bm{y}}$
+with $S_n = \hbar/2$ is given by
+\begin{align*}
+    \braket{+\bm{n}}{+\bm{y}}
+    = \braket{+\bm{y}}{+\bm{n}}^*
+    = \frac{1}{\sqrt{2}}\bigg(\cos\frac{\theta}{2}
+    + \sin\phi\sin\frac{\theta}{2}\bigg)
+    + \frac{i}{\sqrt{2}}\cos\phi\sin\frac{\theta}{2}
+\end{align*}
+Then the probability is
+\begin{align*}
+    |\braket{+\bm{n}}{+\bm{y}}|^2
+    &= \braket{+\bm{n}}{+\bm{y}}^*\braket{+\bm{n}}{+\bm{y}}\\
+    &= \braket{+\bm{y}}{+\bm{n}}\braket{+\bm{y}}{+\bm{n}}^*\\
+    &= |\braket{+\bm{y}}{+\bm{n}}|^2\\
+    &= \frac{1}{2}\bigg(1 + \sin\phi\sin\theta\bigg)
+\end{align*}
+\end{itemize}
+\end{proof}
+
+\cleardoublepage
+\begin{proof}{\textbf{1.6}}
+Let 
+\begin{align*}
+    \ket{-\bm{n}} = \sin\frac{\theta}{2}\ket{+\bm{z}}
+    - e^{i\phi}\cos\frac{\theta}{2}\ket{-\bm{z}}
+\end{align*}
+Then we see that
+\begin{align*}
+    \braket{+\bm{n}}{-\bm{n}}
+    &= \bigg(\cos\frac{\theta}{2}\bra{+\bm{z}}
+    + e^{-i\phi}\sin\frac{\theta}{2}\bra{-\bm{z}}\bigg)
+    \bigg(\sin\frac{\theta}{2}\ket{+\bm{z}}
+    - e^{i\phi}\cos\frac{\theta}{2}\ket{-\bm{z}}\bigg)\\
+    &= \cos\frac{\theta}{2}\sin\frac{\theta}{2}
+    -e^{-i\phi}e^{i\phi}\sin\frac{\theta}{2}\cos\frac{\theta}{2}\\
+    &= \cos\frac{\theta}{2}\sin\frac{\theta}{2}
+    -\sin\frac{\theta}{2}\cos\frac{\theta}{2}\\
+    &= 0
+\end{align*}
+\begin{align*}
+    \braket{-\bm{n}}{-\bm{n}}
+    &= \bigg(\sin\frac{\theta}{2}\bra{+\bm{z}}
+    - e^{-i\phi}\cos\frac{\theta}{2}\bra{-\bm{z}}\bigg)
+    \bigg(\sin\frac{\theta}{2}\ket{+\bm{z}}
+    - e^{i\phi}\cos\frac{\theta}{2}\ket{-\bm{z}}\bigg)\\
+    &= \sin\frac{\theta}{2}\sin\frac{\theta}{2}
+    + e^{-i\phi}e^{i\phi}\cos\frac{\theta}{2}\cos\frac{\theta}{2}\\
+    &= \sin^2\frac{\theta}{2} + \cos^2\frac{\theta}{2}\\
+    &= 1
+\end{align*}
+\end{proof}
+
+\cleardoublepage
+\begin{proof}{\textbf{1.7}}
+\begin{itemize}
+\item [(a)] Let $N_0$ be the number of particles output by the first
+SG\textbf{z} device.
+When passing the SG\textbf{n} device the particles will be in a superposition
+of states $\ket{+\bm{n}}$ and $\ket{-\bm{n}}$, so the probability to find a
+particle initially in state $\ket{+\bm{z}}$ with $S_n = \hbar/2$ is
+$$|\braket{+\bm{z}}{+\bm{n}}|^2 = \cos^2\frac{\theta}{2}$$
+Then the fraction of particles surviving the SG\textbf{n} device is
+$$N_0\cos^2\frac{\theta}{2}$$
+Finally, the fraction of particles surviving the last SG\textbf{z} device is
+given by the probability $|\braket{+\bm{n}}{-\bm{z}}|^2$ which is
+$\sin^2\theta/2$, therefore, the final fraction of particles surviving the two
+SG devices is
+\begin{align*}
+    N_0\cos^2\frac{\theta}{2}\sin^2\frac{\theta}{2}
+\end{align*}
+\item [(b)] Given that the fraction of particles surviving the two SG devices
+depends on $\theta$ we need to find $\theta$ such that
+$N_0\cos^2(\theta/2)\sin^2(\theta/2)$ is maximum.
+\\
+We see that taking $\theta = 3\pi/2$ the function is maximum with value
+\begin{align*}
+    N_0\cos^2\frac{3\pi}{4}\sin^2\frac{3\pi}{2} = \frac{N_0}{4}
+\end{align*}
+\item [(c)] If we remove the SG\textbf{n} from the experiment, then the
+fraction of particles surviving the two SG\textbf{z} devices is given by
+the probability $|\braket{+\bm{z}}{-\bm{z}}|^2$, which we know is 0, so
+no particles survive.
+\end{itemize}
+\end{proof}
+
+\cleardoublepage
+\begin{proof}{\textbf{1.8}}
+Let a particle in state
+$$\ket{\psi} = \frac{i}{\sqrt{3}}\ket{+\bm{z}} + \sqrt{\frac{2}{3}}\ket{-\bm{z}}$$
+Then the expected value $\expect{S_z}$ is given by
+\begin{align*}
+    \expect{S_z} &= |\braket{+\bm{z}}{\psi}|^2\bigg(\frac{\hbar}{2}\bigg)
+    + |\braket{-\bm{z}}{\psi}|^2\bigg(-\frac{\hbar}{2}\bigg)\\
+    &= \frac{1}{3}\bigg(\frac{\hbar}{2}\bigg)
+    + \frac{2}{3}\bigg(-\frac{\hbar}{2}\bigg)\\
+    &= -\frac{\hbar}{6}
+\end{align*}
+And 
+\begin{align*}
+    \expect{S_z^2} &= |\braket{+\bm{z}}{\psi}|^2\bigg(\frac{\hbar}{2}\bigg)^2
+    + |\braket{-\bm{z}}{\psi}|^2\bigg(-\frac{\hbar}{2}\bigg)^2\\
+    &= \frac{1}{3}\bigg(\frac{\hbar^2}{4}\bigg)
+    + \frac{2}{3}\bigg(\frac{\hbar^2}{4}\bigg)\\
+    &= \frac{\hbar^2}{4}
+\end{align*}
+So the uncertainty is 
+\begin{align*}
+    \Delta S_z &= \sqrt{\expect{S_z^2} - \expect{S_z}^2}
+    = \sqrt{\frac{\hbar^2}{4} - \frac{\hbar^2}{36}}
+    = \frac{\sqrt{2}}{3}\hbar = 0.47\hbar
+\end{align*}
+If we carry out the experiment on 100 particles in this state, the typical
+values we should get are 33 with $S_z = \hbar/2$ and 67 with $S_z = -\hbar/2$
+since the probability of each is $1/3$ and $2/3$ respectively.
+\\
+But we might get 35 with $S_z = \hbar/2$ and 65 with $S_z = -\hbar/2$,
+for example, since it is expected to have fluctuations of the order
+$\sqrt{100} = 10$.
+\\
+If we carry out the experiment on 1000 particles the typical
+values we should get are 333 with spin up and 667 with spin down.
+\\
+But we might get 320 with spin up and 680 which are within the expected
+fluctuations of $\sqrt{1000} = 31.62$.
+\\
+If we carry out the experiment on 10000 particles the typical
+values we should get are 3333 with spin up and 6667 with spin down.
+\\
+But we might get 3250 with spin up and 6750 which are within the expected
+fluctuations of $\sqrt{10000} = 100$.
+
+\end{proof}
+
+\cleardoublepage
+\begin{proof}{\textbf{1.9}}
+For the state $\ket{+\bm{x}}$ we see that
+\begin{align*}
+    \expect{S_x} &= |\braket{+\bm{x}}{+\bm{x}}|^2\bigg(\frac{\hbar}{2}\bigg)
+    + |\braket{-\bm{x}}{+\bm{x}}|^2\bigg(-\frac{\hbar}{2}\bigg)
+    = \frac{\hbar}{2}
+\end{align*}
+And that 
+\begin{align*}
+    \expect{S_x^2} &= |\braket{+\bm{x}}{+\bm{x}}|^2\bigg(\frac{\hbar}{2}\bigg)^2
+    + |\braket{-\bm{x}}{+\bm{x}}|^2\bigg(-\frac{\hbar}{2}\bigg)^2
+    = \frac{\hbar^2}{4}
+\end{align*}
+Then
+\begin{align*}
+    \Delta S_x = \sqrt{\expect{S_x^2} - \expect{S_x}^2}
+    = \sqrt{\frac{\hbar^2}{4} - \frac{\hbar^2}{4}} = 0
+\end{align*}
+
+\end{proof}
+
+\cleardoublepage
+\begin{proof}{\textbf{1.10}}
+Let the state
+\begin{align*}
+    \ket{\psi} = \frac{1}{2}\ket{+\bm{z}} + \frac{i\sqrt{3}}{2}\ket{-\bm{z}}
+\end{align*}
+be a state of $S_n = \hbar/2$ along a particular axis $\bm{n}$.
+\\
+From problem 1.3 we know that 
+\begin{align*}
+    \ket{+\bm{n}} = \cos\frac{\theta}{2}\ket{+\bm{z}} + e^{i\phi}\sin\frac{\theta}{2}\ket{-\bm{z}}
+\end{align*}
+If we let $\theta = 2\pi/3$ and $\phi = \pi/2$ we get that 
+\begin{align*}
+    \ket{+\bm{n}}
+    &= \cos\frac{\pi}{3}\ket{+\bm{z}} + e^{i\pi/2}\sin\frac{\pi}{3}\ket{-\bm{z}}\\
+    &= \frac{1}{2}\ket{+\bm{z}} + \frac{i\sqrt{3}}{2}\ket{-\bm{z}}\\
+    &= \ket{\psi}
+\end{align*}
+Then the axis $\bm{n}$ is given by
+\begin{align*}
+    \bm{n} &= \sin\theta\cos\phi\bm{i} + \sin\theta\sin\phi\bm{j} + \cos\theta\bm{k}
+    = \frac{\sqrt{3}}{2}\bm{j} - \frac{1}{2}\bm{k}
+\end{align*}
+From Example 1.2 and Example 1.3 we know that
+\begin{align*}
+    \expect{S_y} = \frac{\sqrt{3}}{4}\hbar
+    \qquad
+    \expect{S_z} = -\frac{\hbar}{4}
+\end{align*}
+So we compute $\expect{S_x}$ as follows, we know that
+\begin{align*}
+    \bra{+\bm{x}} = \frac{1}{\sqrt{2}}\bmbra{+}{z} + \frac{1}{\sqrt{2}}\bmbra{-}{z}
+\end{align*}
+Then the probability amplitude for finding a particle in state $\ket{\psi}$
+with $S_x = \hbar/2$ is 
+\begin{align*}
+    \braket{+\bm{x}}{\psi}
+    &= \bigg(\frac{1}{\sqrt{2}}\bmbra{+}{z} + \frac{1}{\sqrt{2}}\bmbra{-}{z}\bigg)
+    \bigg(\frac{1}{2}\ket{+\bm{z}} + \frac{i\sqrt{3}}{2}\ket{-\bm{z}}\bigg)\\
+    &= \frac{1}{2\sqrt{2}} + \frac{i\sqrt{3}}{2\sqrt{2}}\\
+    &= \frac{1}{2\sqrt{2}}(1 + i\sqrt{3})
+\end{align*}
+Then the probability is given by
+\begin{align*}
+    |\braket{+\bm{x}}{\psi}|^2
+    &= \bigg(\frac{1}{2\sqrt{2}}(1 + i\sqrt{3})\bigg)
+    \bigg(\frac{1}{2\sqrt{2}}(1 - i\sqrt{3})\bigg)
+    = \frac{1}{8}(1 + 3)
+    = \frac{1}{2}
+\end{align*}
+So the probability $|\braket{-\bm{x}}{\psi}|^2$ must be
+\begin{align*}
+    |\braket{-\bm{x}}{\psi}|^2
+    &= 1 - |\braket{+\bm{x}}{\psi}|^2
+    = 1 - \frac{1}{2}
+    = \frac{1}{2}
+\end{align*}
+Therefore
+\begin{align*}
+    \expect{S_x}
+    = \frac{1}{2}\bigg(\frac{\hbar}{2}\bigg)
+    + \frac{1}{2}\bigg(-\frac{\hbar}{2}\bigg)
+    = 0
+\end{align*}
+\end{proof}
+
+\cleardoublepage
+\begin{proof}{\textbf{1.13}}\\
+Given the state $\ket{\psi}$ then the probability of obtaining the result $a_i$
+is given by
+\begin{align*}
+    |\braket{a_i}{\psi}|^2 = |c_i|^2
+\end{align*}
+Where we assumed that $\ket{\psi}$ can be written as
+\begin{align*}
+    \ket{\psi} = \sum_{n} c_n \ket{a_n}
+\end{align*}
+Then if we consider the state $\ket{\varphi} = e^{i\delta}\ket{\psi}$ we see that
+\begin{align*}
+    \braket{a_i}{\varphi} &= e^{i\delta}\braket{a_i}{\psi}
+    = e^{i\delta}c_i
+\end{align*}
+Then the probability of obtaining $a_i$ is
+\begin{align*}
+    |\braket{a_i}{\varphi}|^2 = (e^{i\delta}c_i)^*(e^{i\delta}c_i)
+    = (e^{-i\delta}c_i^*)(e^{i\delta}c_i)
+    = e^{i\delta -i\delta}c_i^*c_i
+    = c_i^* c_i = |c_i|^2
+\end{align*}
+So the probability of obtaining $a_i$ is not affected by the phase change.
+\\
+Given that the expectation value for a measurement $A$ is computed as
+\begin{align*}
+    \expect{A} = \sum_{n} |\braket{a_n}{\varphi}|^2 a_n
+    = \sum_{n} |c_n|^2 a_n
+\end{align*}
+Then we see that it's not affected by the phase change.
+
+\end{proof}
+
+\cleardoublepage
+\begin{proof}{\textbf{1.15}}\\
+Let $\psi$ be the state of the particle, we may assume the states is of the
+form
+\begin{align*}
+    \ket{\psi} &= c_+\ket{+\bm{z}} + c_-\ket{-\bm{z}}\\
+    &= |c_+|e^{i\gamma_+}\ket{+\bm{z}} + |c_-|e^{i\gamma_-}\ket{-\bm{z}}\\
+    &= e^{i\gamma_+}[|c_+|\ket{+\bm{z}} + |c_-|e^{i(\gamma_-- \gamma_+)}\ket{-\bm{z}}]
+\end{align*}
+Where $c_+$ and $c_-$ are complex numbers, we may assume as well, that the
+overall phase $\gamma_+ = 0$ so we are only interested in the relative phase
+difference $\gamma_-- \gamma_+$, then the state can be written as
+\begin{align*}
+    \ket{\psi} 
+    &= |c_+|\ket{+\bm{z}} + |c_-|e^{i(\gamma_-- \gamma_+)}\ket{-\bm{z}}
+\end{align*}
+Also, we know that 
+\begin{align*}
+    |\braket{+\bm{z}}{\psi}|^2 = |c_+|^2 = 0.9
+    \quad\text{and}\quad
+    |\braket{+\bm{y}}{\psi}|^2 = 0.2
+\end{align*}
+So $|c_-|^2 = 0.1$, and hence we can write that
+\begin{align*}
+    \ket{\psi}
+    &= 0.95~\ket{+\bm{z}} + 0.32~e^{i(\gamma_- - \gamma_+)}\ket{-\bm{z}}
+\end{align*}
+Then, to fully describe the particle state we need to determine the relative
+phase $\gamma_- - \gamma_+$.
+\\
+Let us compute $\braket{+\bm{y}}{\psi}$
+\begin{align*}
+    \braket{+\bm{y}}{\psi}
+    &= \frac{1}{\sqrt{2}}\bigg(\bra{+\bm{z}} + e^{-i(\delta_- - \delta_+)}\bra{-\bm{z}}\bigg)
+    \bigg(0.95~\ket{+\bm{z}} + 0.32~e^{i(\gamma_- - \gamma_+)}\ket{-\bm{z}}\bigg)\\
+    &= \frac{0.95}{\sqrt{2}}
+    + \frac{0.32}{\sqrt{2}}e^{i((\gamma_- - \gamma_+) - (\delta_- - \delta_+))}
+\end{align*}
+Then 
+\begin{align*}
+    |\braket{+\bm{y}}{\psi}|^2
+    &= \bigg|\frac{0.95}{\sqrt{2}}
+    + \frac{0.32}{\sqrt{2}}e^{i((\gamma_- - \gamma_+) - (\delta_- - \delta_+))}
+    \bigg|^2\\
+    &= \frac{(0.95)^2}{2} + \frac{(0.32)^2}{2}
+    + 2\frac{0.95 \cdot 0.32}{2}\cos((\gamma_- - \gamma_+) - (\delta_- - \delta_+))\\
+    &= 0.5 + 0.3\cos((\gamma_- - \gamma_+) - (\delta_- - \delta_+))
+\end{align*}
+Hence
+\begin{align*}
+    0.5 + 0.3\cos((\gamma_- - \gamma_+) - (\delta_- - \delta_+))
+    &= 0.2\\
+    \cos((\gamma_- - \gamma_+) - (\delta_- - \delta_+)) &= - 1
+\end{align*}
+This implies that
+\begin{align*}
+    (\gamma_- - \gamma_+) - (\delta_- - \delta_+) &= \pi\\
+    (\gamma_- - \gamma_+) - \frac{\pi}{2} &= \pi\\
+    (\gamma_- - \gamma_+) &= \frac{3\pi}{2}
+\end{align*}
+Therefore the state of the particle is 
+\begin{align*}
+    \ket{\psi}
+    &= 0.95~\ket{+\bm{z}} + 0.32~e^{3i\pi/2}\ket{-\bm{z}}
+\end{align*}
+Finally, the probability of getting $S_x = \hbar/2$ is
+\begin{align*}
+    |\braket{+\bm{x}}{\psi}|^2
+    &= \bigg|\frac{1}{\sqrt{2}}\bigg(\bra{+\bm{z}} + \bra{-\bm{z}}\bigg)
+    \bigg(0.95~\ket{+\bm{z}} + 0.32~e^{3i\pi/2}\ket{-\bm{z}}\bigg)\bigg|^2\\
+    &= \bigg|\frac{0.95}{\sqrt{2}} + \frac{0.32}{\sqrt{2}}~e^{3i\pi/2}\bigg|^2\\
+    &= 0.5 +  0.3 \cos(3\pi/2)\\
+    &= 0.5
+\end{align*}
+\end{proof}
+\end{document}
